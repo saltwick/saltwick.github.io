@@ -1,170 +1,339 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     padding: 0;
-    background-color: white;
-    font-family: sans-serif;
+    background-color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 16px;
-    line-height: 1.4;
-    color: #333;
+    line-height: 1.55;
+    color: #2c2c2c;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: #4672b0;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #2e5388;
+    text-decoration: underline;
 }
 
 /* Layout */
 .container {
+    max-width: 880px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 15px;
-    padding-right: 15px;
-}
-@media (min-width: 992px) {
-    .container {
-        width: 970px;
-     }
-}
-.row {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
+    padding-left: 24px;
+    padding-right: 24px;
 }
 
-/* Props */
+/* Header */
 #dhead {
-    margin-top: 20px;
+    margin-top: 44px;
+    margin-bottom: 32px;
 }
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+}
+
 #dpic {
-    grid-column: span 6;
-    text-align: right;
+    flex: 0 0 auto;
 }
+
+#dpic img {
+    display: block;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 3px solid #f0f2f5;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
 #ddesc {
-    padding-top: 40px;
-    padding-left: 20px;
-    grid-column: span 6;
+    text-align: left;
 }
-@media (max-width: 991px) {
-    #dpic {
-      grid-column: span 12;
-      text-align: center;
-    }
-    #ddesc {
-      grid-column: span 12;
-      padding-top: 20px;
-      text-align: center;
-    }
-}
+
 h1 {
-    font-size: 34px;
-    font-weight: normal;
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #1f1f1f;
     padding: 0;
     margin: 0;
-}
-h2 {
-    font-weight: normal;
-    font-style: italic;
-    color: #999;
-    font-size: 18px;
-    padding: 0;
-    margin: 5px 0 10px 0;
-}
-@media (min-width: 992px) {
-    h2 {
-        max-width: 300px;
-    }
-}
-#dpic img {
-    width: 240px;
-    height: 240px;
-    border-radius: 120px;
+    line-height: 1.15;
 }
 
+#ddesc h2 {
+    font-weight: 400;
+    font-style: italic;
+    color: #7a7a7a;
+    font-size: 18px;
+    padding: 0;
+    margin: 6px 0 16px 0;
+}
+
+#dico {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#dico a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #5982bc;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+#dico a:hover {
+    color: #365d94;
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.iico {
+    width: 28px;
+    height: 28px;
+    display: block;
+}
+
+/* Divider */
 hr {
     height: 1px;
-    background-image: -webkit-linear-gradient(left, rgba(0,0,0,0), rgba(0,0,0,0.75), rgba(0,0,0,0));
-    background-image:    -moz-linear-gradient(left, rgba(0,0,0,0), rgba(0,0,0,0.75), rgba(0,0,0,0));
-    background-image:     -ms-linear-gradient(left, rgba(0,0,0,0), rgba(0,0,0,0.75), rgba(0,0,0,0));
-    background-image:      -o-linear-gradient(left, rgba(0,0,0,0), rgba(0,0,0,0.75), rgba(0,0,0,0));
-    padding: 0;
-    margin: 20px 0px 20px 0px;
+    max-width: 960px;
+    margin: 0 auto 36px auto;
     border: 0;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0));
 }
-.iico {
-    padding-left: 10px;
-    color: #5982bc;
+
+/* Timeline */
+#history {
+    margin-bottom: 16px;
 }
-.ico {
-    grid-column: span 1;
-    vertical-align: top;
-    border-left: 2px solid #5982bc;
-    position: relative;
-}
-.ico img {
-    border-radius: 5px;
-    width: 100%;
-    max-width: 50px;
-    min-width: 50px;
-    margin-left: 10px;
-    padding: 15px;
-}
-.desc {
-    grid-column: span 10;
-    vertical-align: top;
-    font-size: 17px;
-    padding-left: 20px;
-    padding-bottom: 20px;
-}
+
 .entry {
+    display: grid;
+    grid-template-columns: 112px 96px minmax(0, 1fr);
+    align-items: start;
 }
+
+.timespan {
+    font-size: 13.5px;
+    line-height: 1.4;
+    text-align: right;
+    padding-right: 16px;
+    padding-top: 2px;
+    color: #5982bc;
+    font-variant-numeric: tabular-nums;
+}
+
+.timespan span {
+    display: block;
+    white-space: nowrap;
+}
+
+.ico {
+    position: relative;
+    padding: 0 16px 32px 24px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 100%;
+}
+
+.ico::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    background-color: #5982bc;
+}
+
+.entry:first-child .ico::before {
+    top: 11px;
+}
+
+.entry:last-child .ico {
+    padding-bottom: 8px;
+}
+
+.entry:last-child .ico::before {
+    bottom: auto;
+    height: 11px;
+}
+
 .entry-dot {
     position: absolute;
-    top: 0px;
-    left: -8px;
-    width: 10px;
-    height: 10px;
-    border-radius: 7px;
+    top: 4px;
+    left: -6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
     background-color: #5982bc;
-    border: 2px solid white;
+    border: 3px solid #ffffff;
+    z-index: 1;
 }
-.timespan {
-    grid-column: span 1;
-    font-size: 14px;
-    text-align: right;
-    padding-right: 5px;
-    color: #5982bc;
+
+.ico .logo {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+    border-radius: 6px;
+}
+
+.desc {
+    min-width: 0;
+    padding-left: 8px;
+    padding-bottom: 30px;
+    font-size: 16px;
+    color: #3a3a3a;
+    overflow-wrap: break-word;
+}
+
+.entry:last-child .desc {
+    padding-bottom: 12px;
+}
+
+.desc .role {
+    font-weight: 600;
+    color: #1f1f1f;
+    font-size: 16.5px;
+    margin-bottom: 4px;
+}
+
+.desc p {
+    margin: 0;
+}
+
+/* Publications */
+#publications {
+    margin-top: 40px;
 }
 
 .ctitle {
-    font-size: 36px;
-    margin-bottom: 20px;
-    margin-top: 40px;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: #1f1f1f;
+    margin: 0 0 18px 0;
 }
+
 .pub {
-    font-size: 14px;
-    border-left: 4px solid #aaa;
-    padding: 2px 0px 2px 10px;
-    margin-bottom: 10px;
+    font-size: 15px;
+    border-left: 3px solid #c5d3e6;
+    padding: 4px 0 4px 14px;
+    margin-bottom: 16px;
 }
+
+.pub-header {
+    line-height: 1.45;
+}
+
 .pub-title {
-    display: inline;
-    color: #333;
+    font-weight: 500;
+    margin-right: 8px;
 }
+
 .pub-venue {
-    display: inline;
-    color: #090;
-}
-.pub-authors {
-    display: block;
-    color: #900;
-}
-.tul {
-    text-align: center;
-    padding: 0;
-}
-.til {
     display: inline-block;
-    padding: 3px 15px 3px 15px;
-    margin-bottom: 5px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #2b7a4b;
 }
-.tilb {
-    border-right: 1px solid #ccc;
+
+.pub-authors {
+    margin-top: 3px;
+    font-size: 14px;
+    color: #6b6b6b;
 }
-.nodot {
-    list-style-type: none;
-    padding-left: 0;
+
+.author-self {
+    color: #2c2c2c;
+    font-weight: 500;
+}
+
+/* Footer */
+footer {
+    margin-top: 64px;
+    margin-bottom: 40px;
+    font-size: 14px;
+    color: #888888;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+    #dhead {
+        margin-top: 28px;
+        margin-bottom: 24px;
+    }
+
+    .hero {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    #dpic img {
+        width: 176px;
+        height: 176px;
+    }
+
+    #ddesc {
+        text-align: center;
+    }
+
+    #dico {
+        justify-content: center;
+    }
+
+    .entry {
+        grid-template-columns: 74px minmax(0, 1fr);
+        grid-template-rows: auto auto;
+    }
+
+    .timespan {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: left;
+        padding: 0 0 4px 8px;
+        font-size: 13px;
+    }
+
+    .timespan span {
+        display: inline;
+    }
+
+    .ico {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        padding: 2px 12px 24px 18px;
+    }
+
+    .ico .logo {
+        width: 44px;
+        height: 44px;
+    }
+
+    .desc {
+        grid-column: 2;
+        grid-row: 2;
+        padding-bottom: 26px;
+        font-size: 15px;
+    }
 }
